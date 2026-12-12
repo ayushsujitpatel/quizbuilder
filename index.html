@@ -114,7 +114,7 @@ var PROVIDERS=[
 ];
 var K_CFG='asp-llm-config-v1',K_QZ='asp-quizzes-v2';
 var flash='',app=document.getElementById('app'),view='create',play=null,busy=false,notice=null;
-var cfg=read(K_CFG,{keys:{},models:{},remember:true,useSearch:true,tavilyKey:'',active:'',count:10,difficulty:'medium',topic:''});
+var cfg=read(K_CFG,{keys:{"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"},models:{},remember:true,useSearch:true,tavilyKey:'',active:'',count:10,difficulty:'medium',topic:''});
 var quizzes=read(K_QZ,[]);
 document.getElementById('yr').textContent=new Date().getFullYear();
 

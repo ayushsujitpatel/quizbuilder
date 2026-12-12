@@ -1,0 +1,7 @@
+{
+  "name": "ayush-sujit-patel-quiz-builder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI quiz generator supporting multiple LLM providers",
+  "engines": { "node": ">=18" }
+}

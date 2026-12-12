@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayush Sujit Patel – AI Quiz Builder</title>
+<meta name="description" content="Generate multiple-choice quizzes on any topic using your own LLM API key.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%239ec9eb' font-family='sans-serif' font-weight='800'>A</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5fb;--surface:#fff;--ink:#14213d;--muted:#5b6b85;--sky:#9ec9eb;--sky2:#d6e8f6;--accent:#e8892b;--ok:#1f8f5f;--bad:#c2410c;--line:#cfdeec}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1626;--surface:#17233b;--ink:#eaf2fb;--muted:#9fb1cc;--sky:#3b6a96;--sky2:#1f3150;--line:#2b3c5c;--ok:#4ad49b;--bad:#ff9a62}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
+header{background:#14213d;color:#fff}
+header .in{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #9ec9eb;background:#9ec9eb;flex:none}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.15}
+.brand small{display:block;font-weight:400;font-size:12px;color:#9ec9eb}
+nav{margin-left:auto;display:flex;gap:4px}
+nav button{background:transparent;color:#cfe2f3;border-radius:8px;padding:8px 14px}
+nav button[aria-current="page"]{background:#ffffff1f;color:#fff}
+main{max-width:900px;margin:0 auto;padding:30px 20px 60px}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em;font-weight:800}
+h2{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 26px;max-width:60ch}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:10px 18px;font-weight:600;background:var(--sky2)}
+button:hover:not(:disabled){filter:brightness(.96)}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pri{background:var(--accent);color:#1b1000}
+.dark{background:#14213d;color:#fff}
+.ghost{background:transparent;border:1px solid var(--line)}
+.danger{background:transparent;color:var(--bad)}
+input[type=text],input[type=password],input[type=number],select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.grid{grid-template-columns:1fr}nav{margin-left:0;width:100%}}
+label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.prov{display:grid;grid-template-columns:150px 1fr 1fr auto;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.prov:first-of-type{border-top:0}
+.prov b{display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dot.on{background:var(--ok)}
+@media (max-width:760px){.prov{grid-template-columns:1fr;gap:8px}}
+.range{display:flex;align-items:center;gap:14px}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.num{font-size:28px;font-weight:800;min-width:2ch;text-align:right}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border-radius:0;background:var(--surface)}
+.seg button[aria-pressed="true"]{background:#14213d;color:#fff}
+.sw{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw .tr{flex:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;margin-top:2px}
+.sw .tr:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked+.tr{background:var(--ok)}
+.sw input:checked+.tr:after{transform:translateX(20px)}
+.sw input:focus-visible+.tr{outline:3px solid var(--accent);outline-offset:2px}
+.src a{color:inherit;text-decoration:underline}
+.msg{padding:12px 14px;border-radius:10px;margin-top:14px;font-weight:600}
+.msg.err{background:color-mix(in srgb,var(--bad) 14%,var(--surface));color:var(--bad)}
+.msg.info{background:var(--sky2)}
+.qcard{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.qcard h3{margin:0;font-size:18px}
+.meta{color:var(--muted);font-size:14px}
+.empty{text-align:center;padding:44px 20px;border:2px dashed var(--line);border-radius:16px;color:var(--muted)}
+.bar{height:8px;background:var(--sky2);border-radius:99px;overflow:hidden;margin:8px 0 24px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.q{font-size:clamp(22px,4.5vw,30px);font-weight:800;line-height:1.2;margin:0 0 20px;letter-spacing:-.01em}
+.ans{display:block;width:100%;text-align:left;background:var(--surface);border:2px solid var(--line);padding:14px 16px;margin-bottom:10px}
+.ans:hover:not(:disabled){border-color:var(--sky)}
+.ans.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--surface))}
+.ans.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--surface))}
+.ans:disabled{cursor:default;opacity:1}
+.expl{background:var(--sky2);border-radius:10px;padding:12px 14px;margin:6px 0 16px}
+.score{font-size:clamp(64px,18vw,110px);font-weight:800;line-height:1;letter-spacing:-.04em}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev .y{color:var(--ok);font-weight:600}.rev .n{color:var(--bad);font-weight:600}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #1b100055;border-top-color:#1b1000;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}
+@media (prefers-reduced-motion:reduce){.sw .tr,.sw .tr:after{transition:none}.spin{animation-duration:3s}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <img class="logo" src="data:image/jpeg;base64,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" alt="Ayush Sujit Patel" width="40" height="40">
+  <div class="brand">Ayush Sujit Patel<small>AI Quiz Builder</small></div>
+  <nav aria-label="Main">
+    <button data-view="create">Create</button>
+    <button data-view="library">My quizzes</button>
+    <button data-view="keys">API keys</button>
+  </nav>
+</div></header>
+<main id="app"></main>
+<footer>© <span id="yr"></span> Ayush Sujit Patel</footer>
+
+<script>
+(function(){
+var PROVIDERS=[
+ {id:'openai',name:'OpenAI',model:'gpt-4o-mini'},
+ {id:'anthropic',name:'Anthropic',model:'claude-haiku-5-5'},
+ {id:'gemini',name:'Google Gemini',model:'gemini-2.0-flash'},
+ {id:'groq',name:'Groq',model:'llama-3.3-70b-versatile'},
+ {id:'mistral',name:'Mistral',model:'mistral-small-latest'},
+ {id:'deepseek',name:'DeepSeek',model:'deepseek-chat'},
+ {id:'xai',name:'xAI',model:'grok-3-mini'},
+ {id:'openrouter',name:'OpenRouter',model:'openai/gpt-4o-mini'},
+ {id:'together',name:'Together AI',model:'meta-llama/Llama-3.3-70B-Instruct-Turbo'}
+];
+var K_CFG='asp-llm-config-v1',K_QZ='asp-quizzes-v2';
+var flash='',app=document.getElementById('app'),view='create',play=null,busy=false,notice=null;
+var cfg=read(K_CFG,{keys:{},models:{},remember:true,useSearch:true,tavilyKey:'',active:'',count:10,difficulty:'medium',topic:''});
+var quizzes=read(K_QZ,[]);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function read(k,d){try{var v=JSON.parse(localStorage.getItem(k));if(Array.isArray(d))return Array.isArray(v)?v:d;if(v&&typeof v==='object')return Object.assign({},d,v)}catch(e){}return d}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function saveCfg(){var c=JSON.parse(JSON.stringify(cfg));if(!cfg.remember){c.keys={};c.tavilyKey=''}write(K_CFG,c)}
+function saveQz(){write(K_QZ,quizzes)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pname(id){var p=PROVIDERS.filter(function(x){return x.id===id})[0];return p?p.name:id}
+function pmodel(id){return cfg.models[id]||PROVIDERS.filter(function(x){return x.id===id})[0].model}
+function ready(){return PROVIDERS.filter(function(p){return (cfg.keys[p.id]||'').trim().length>=8})}
+
+function nav(){Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){b.toggleAttribute('aria-current',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+function go(v){flash='';view=v;play=null;notice=null;render()}
+function render(){nav();if(play)return renderPlay();if(view==='keys')return renderKeys();if(view==='library')return renderLib();renderCreate()}
+
+/* ---------- Create ---------- */
+function renderCreate(){
+ var rp=ready();
+ if(!rp.some(function(p){return p.id===cfg.active}))cfg.active=rp.length?rp[0].id:'';
+ var h='<h1>Create a quiz on any topic</h1><p class="sub">Choose a provider, type a topic, pick how many questions you want, and the model writes the quiz for you.</p>';
+ if(!rp.length){
+  h+='<div class="card"><h2>Add an API key first</h2><p class="meta">You need a key from at least one provider. Keys stay in your browser.</p><button class="pri" data-a="gokeys">Add API key</button></div>';
+  app.innerHTML=h;return}
+ h+='<div class="card"><div class="grid"><div><label class="lbl" for="prov">Provider</label><select id="prov">'+rp.map(function(p){return '<option value="'+p.id+'"'+(p.id===cfg.active?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select><div class="hint">Model: <b>'+esc(pmodel(cfg.active))+'</b> (change under API keys)</div></div>';
+ h+='<div><label class="lbl">Difficulty</label><div class="seg" role="group" aria-label="Difficulty">'+['easy','medium','hard'].map(function(d){return '<button type="button" data-a="diff" data-d="'+d+'" aria-pressed="'+(cfg.difficulty===d)+'">'+d[0].toUpperCase()+d.slice(1)+'</button>'}).join('')+'</div></div></div>';
+ h+='<div style="height:18px"></div><label class="lbl" for="topic">Topic</label><input type="text" id="topic" maxlength="200" value="'+esc(cfg.topic)+'" placeholder="e.g. The French Revolution, photosynthesis, Python basics">';
+ var tOk=(cfg.tavilyKey||'').trim().length>=8;
+ h+='<div style="height:18px"></div><label class="sw"><input type="checkbox" role="switch" id="srch"'+(cfg.useSearch?' checked':'')+'><span class="tr"></span><span><b>Search the web with Tavily</b><br><span class="hint">'+(cfg.useSearch?(tOk?'The quiz will use current web results about your topic.':'Switch is on, but there is no Tavily key yet. Add one under API keys, or the quiz is written without web search.'):'Off: the quiz comes from the model’s own knowledge only.')+'</span></span></label>';
+ h+='<div style="height:18px"></div><label class="lbl" for="cnt">Number of questions</label><div class="range"><input type="range" id="cnt" min="5" max="20" value="'+cfg.count+'"><span class="num" id="cntv">'+cfg.count+'</span></div><div class="hint">Between 5 and 20. Longer quizzes take longer to generate.</div>';
+ h+='<div class="row" style="margin-top:22px"><button class="pri" id="gen" data-a="gen"'+(busy?' disabled':'')+'>'+(busy?'<span class="spin"></span>Generating…':'Generate quiz')+'</button></div>';
+ if(notice)h+='<div class="msg '+notice.t+'" role="alert">'+esc(notice.m)+'</div>';
+ h+='</div>';app.innerHTML=h}
+
+async function generate(){
+ var topic=(document.getElementById('topic').value||'').trim();cfg.topic=topic;saveCfg();
+ if(topic.length<2){notice={t:'err',m:'Enter a topic first.'};return renderCreate()}
+ busy=true;notice=null;renderCreate();
+ try{
+  var r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({provider:cfg.active,apiKey:cfg.keys[cfg.active],model:pmodel(cfg.active),topic:topic,count:cfg.count,difficulty:cfg.difficulty,useSearch:cfg.useSearch,tavilyKey:cfg.tavilyKey})});
+  var d=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(d.error||(r.status===404?'The /api/generate function was not found (404). It is only available when the project is deployed on Vercel (or run with “npx vercel dev”) with the api folder at the project root.':'Request failed ('+r.status+').'));
+  var z={id:'z'+Date.now().toString(36),title:d.title,topic:topic,provider:cfg.active,created:Date.now(),questions:d.questions,sources:d.sources||[]};
+  var ss=d.searchStatus||'off';if(ss==='nokey')flash='Web search was skipped because no Tavily key is set.';else if(ss==='empty')flash='Tavily found no results, so the quiz uses the model’s knowledge only.';else if(ss.indexOf('error:')===0)flash='Web search failed ('+ss.slice(6)+'). The quiz uses the model’s knowledge only.';
+  quizzes.unshift(z);saveQz();busy=false;start(z);
+ }catch(e){busy=false;notice={t:'err',m:e.message};renderCreate()}
+}
+
+/* ---------- Keys ---------- */
+function renderKeys(){
+ var h='<h1>API keys</h1><p class="sub">Add a key for each provider you use. Pick the model if you want something other than the default.</p><div class="card">';
+ PROVIDERS.forEach(function(p){
+  var has=(cfg.keys[p.id]||'').trim().length>=8;
+  h+='<div class="prov"><b><span class="dot'+(has?' on':'')+'"></span>'+esc(p.name)+'</b><input type="password" autocomplete="off" spellcheck="false" data-k="'+p.id+'" value="'+esc(cfg.keys[p.id]||'')+'" placeholder="API key" aria-label="'+esc(p.name)+' API key"><input type="text" data-m="'+p.id+'" value="'+esc(cfg.models[p.id]||'')+'" placeholder="'+esc(p.model)+'" aria-label="'+esc(p.name)+' model"><button class="danger" data-a="clr" data-id="'+p.id+'">Clear</button></div>'});
+ h+='</div><div class="card"><h2>Tavily web search</h2><p class="meta" style="margin:0 0 12px">Optional. Lets the quiz use current web results. Get a key at tavily.com.</p><div class="row"><input type="password" autocomplete="off" spellcheck="false" id="tav" style="flex:1;min-width:200px" value="'+esc(cfg.tavilyKey||'')+'" placeholder="Tavily API key (tvly-…)" aria-label="Tavily API key"><button class="danger" data-a="clrtav">Clear</button></div></div><div class="card"><label class="row" style="cursor:pointer"><input type="checkbox" id="rem"'+(cfg.remember?' checked':'')+' style="width:18px;height:18px;accent-color:var(--accent)"><span><b>Remember keys on this device</b><br><span class="meta">Keys are saved in this browser only. Turn this off on shared computers.</span></span></label><p class="hint">When you generate a quiz, your key is sent to this site’s server function, which forwards it to the provider for that one request. It is never logged or stored on the server.</p></div>';
+ app.innerHTML=h}
+
+/* ---------- Library ---------- */
+function renderLib(){
+ var h='<h1>My quizzes</h1><p class="sub">Quizzes you generated are saved in this browser.</p>';
+ if(!quizzes.length)h+='<div class="empty"><p>No quizzes yet.</p><button class="pri" data-a="gocreate">Create your first quiz</button></div>';
+ quizzes.forEach(function(z){h+='<div class="card qcard"><div><h3>'+esc(z.title)+'</h3><div class="meta">'+z.questions.length+' questions · '+esc(pname(z.provider))+' · '+new Date(z.created).toLocaleDateString()+'</div></div><div class="row"><button class="pri" data-a="play" data-id="'+z.id+'">Start</button><button class="danger" data-a="del" data-id="'+z.id+'">Delete</button></div></div>'});
+ app.innerHTML=h}
+
+/* ---------- Play ---------- */
+function start(z){play={z:z,i:0,score:0,picked:null,log:[]};render()}
+function renderPlay(){
+ var z=play.z,n=z.questions.length;
+ if(play.i>=n){
+  var pct=Math.round(play.score/n*100),m=pct===100?'Perfect score.':pct>=60?'Nice work.':'Keep practising and try again.';
+  var h='<div class="card" style="text-align:center;padding:40px 20px"><div class="meta">'+esc(z.title)+'</div><div class="score">'+play.score+'/'+n+'</div><h2>'+pct+'% – '+m+'</h2><div class="row" style="justify-content:center;margin-top:16px"><button class="pri" data-a="again">Play again</button><button data-a="golib">My quizzes</button><button data-a="gocreate">New quiz</button></div></div><div class="card"><h2>Review</h2>';
+  z.questions.forEach(function(q,i){var l=play.log[i],ok=l===q.a;h+='<div class="rev"><b>'+(i+1)+'. '+esc(q.q)+'</b><div class="'+(ok?'y':'n')+'">'+(ok?'Correct: ':'Your answer: '+esc(q.o[l])+' · Correct: ')+(ok?esc(q.o[q.a]):esc(q.o[q.a]))+'</div>'+(q.explanation?'<div class="meta">'+esc(q.explanation)+'</div>':'')+'</div>'});
+  h+='</div>';
+  if(z.sources&&z.sources.length){h+='<div class="card src"><h2>Sources</h2>'+z.sources.map(function(x){var ok=/^https?:\/\//i.test(x.url);return '<div class="meta">'+(ok?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+'</div>'}).join('')+'</div>'}
+  app.innerHTML=h;return}
+ var q=z.questions[play.i];
+ var h=(play.i===0&&play.picked===null&&flash?'<div class="msg info" style="margin:0 0 16px">'+esc(flash)+'</div>':'')+'<div class="meta">'+esc(z.title)+' · Question '+(play.i+1)+' of '+n+'</div><div class="bar"><i style="width:'+(play.i/n*100)+'%"></i></div><p class="q">'+esc(q.q)+'</p>';
+ q.o.forEach(function(o,j){var c='',d='';if(play.picked!==null){d=' disabled';if(j===q.a)c=' ok';else if(j===play.picked)c=' bad'}h+='<button class="ans'+c+'" data-a="pick" data-j="'+j+'"'+d+'>'+esc(o)+'</button>'});
+ if(play.picked!==null){h+='<div class="expl" aria-live="polite"><b>'+(play.picked===q.a?'Correct.':'Not quite.')+'</b> '+esc(q.explanation||'')+'</div><button class="dark" data-a="next">'+(play.i+1>=n?'See results':'Next question')+'</button>'}
+ app.innerHTML=h}
+
+/* ---------- Events ---------- */
+document.querySelector('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.view)});
+app.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.id==='cnt'){cfg.count=+t.value;document.getElementById('cntv').textContent=t.value;saveCfg()}
+ else if(t.id==='topic'){cfg.topic=t.value}
+ else if(t.id==='tav'){cfg.tavilyKey=t.value.trim();saveCfg()}
+ else if(t.dataset.k){cfg.keys[t.dataset.k]=t.value.trim();saveCfg();var dot=t.closest('.prov').querySelector('.dot');dot.classList.toggle('on',t.value.trim().length>=8)}
+ else if(t.dataset.m){cfg.models[t.dataset.m]=t.value.trim();saveCfg()}});
+app.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.id==='prov'){cfg.active=t.value;saveCfg();renderCreate()}
+ else if(t.id==='rem'){cfg.remember=t.checked;saveCfg()}
+ else if(t.id==='srch'){cfg.useSearch=t.checked;saveCfg();renderCreate()}});
+app.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var a=b.dataset.a;if(!a)return;
+ if(a==='gen')generate();
+ else if(a==='gokeys')go('keys');
+ else if(a==='gocreate')go('create');
+ else if(a==='golib')go('library');
+ else if(a==='diff'){cfg.difficulty=b.dataset.d;saveCfg();renderCreate()}
+ else if(a==='clrtav'){cfg.tavilyKey='';saveCfg();renderKeys()}
+ else if(a==='clr'){delete cfg.keys[b.dataset.id];delete cfg.models[b.dataset.id];saveCfg();renderKeys()}
+ else if(a==='play'){start(quizzes.filter(function(x){return x.id===b.dataset.id})[0])}
+ else if(a==='del'){if(b.dataset.sure){quizzes=quizzes.filter(function(x){return x.id!==b.dataset.id});saveQz();renderLib()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}
+ else if(a==='pick'){var q=play.z.questions[play.i];play.picked=+b.dataset.j;play.log[play.i]=play.picked;if(play.picked===q.a)play.score++;renderPlay()}
+ else if(a==='next'){play.i++;play.picked=null;renderPlay()}
+ else if(a==='again')start(play.z)});
+render();
+})();
+</script>
+</body>
+</html>

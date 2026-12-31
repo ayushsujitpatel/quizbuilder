@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ayush Sujit Patel – AI Quiz Builder</title>
 <meta name="description" content="Generate multiple-choice quizzes on any topic using your own LLM API key.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314213d'/><text x='50' y='70' font-size='62' text-anchor='middle' fill='%239ec9eb' font-family='sans-serif' font-weight='800'>A</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314213d'/><text x='50' y='82' font-size='62' text-anchor='middle' fill='%239ec9eb' font-family='sans-serif' font-weight='800'>A</text></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef5fb;--surface:#fff;--ink:#14213d;--muted:#5b6b85;--sky:#9ec9eb;--sky2:#d6e8f6;--accent:#e8892b;--ok:#1f8f5f;--bad:#c2410c;--line:#cfdeec}
 @media (prefers-color-scheme:dark){:root{--bg:#0e1626;--surface:#17233b;--ink:#eaf2fb;--muted:#9fb1cc;--sky:#3b6a96;--sky2:#1f3150;--line:#2b3c5c;--ok:#4ad49b;--bad:#ff9a62}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5}
-header{background:#14213d;color:#fff}
-header .in{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #9ec9eb;background:#9ec9eb;flex:none}
-.brand{font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.15}
-.brand small{display:block;font-weight:400;font-size:12px;color:#9ec9eb}
+header{box-shadow:0 1px 3px rgba(0,0,0,.08)}
+header .in{max-width:900px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;flex:1}
+.logo{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--sky);background:var(--sky);flex:none}
+.brand{flex:1;font-weight:800;font-size:19px;letter-spacing:-.01em;line-height:1.15}
+.brand small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
 nav{margin-left:auto;display:flex;gap:4px}
-nav button{background:transparent;color:#cfe2f3;border-radius:8px;padding:8px 14px}
-nav button[aria-current="page"]{background:#ffffff1f;color:#fff}
+nav button{background:transparent;color:var(--ink);border-radius:8px;padding:8px 14px}
+nav button[aria-current="page"]{background:var(--accent);color:#1b1000}
 main{max-width:900px;margin:0 auto;padding:30px 20px 60px}
 h1{font-size:clamp(28px,6vw,42px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em;font-weight:800}
 h2{font-size:20px;margin:0 0 4px}
@@ -30,7 +30,7 @@ button:hover:not(:disabled){filter:brightness(.96)}
 button:disabled{opacity:.55;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .pri{background:var(--accent);color:#1b1000}
-.dark{background:#14213d;color:#fff}
+.dark{background:var(--sky2);color:var(--ink)}
 .ghost{background:transparent;border:1px solid var(--line)}
 .danger{background:transparent;color:var(--bad)}
 input[type=text],input[type=password],input[type=number],select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -52,7 +52,7 @@ input[type=range]{flex:1;accent-color:var(--accent)}
 .num{font-size:28px;font-weight:800;min-width:2ch;text-align:right}
 .seg{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{flex:1;border-radius:0;background:var(--surface)}
-.seg button[aria-pressed="true"]{background:#14213d;color:#fff}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#1b1000}
 .sw{display:flex;gap:14px;align-items:flex-start;cursor:pointer}
 .sw input{position:absolute;opacity:0;width:1px;height:1px}
 .sw .tr{flex:none;width:46px;height:26px;border-radius:99px;background:var(--line);position:relative;transition:background .2s;margin-top:2px}
@@ -82,14 +82,19 @@ input[type=range]{flex:1;accent-color:var(--accent)}
 .rev .y{color:var(--ok);font-weight:600}.rev .n{color:var(--bad);font-weight:600}
 .spin{display:inline-block;width:14px;height:14px;border:2px solid #1b100055;border-top-color:#1b1000;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:8px}
 @keyframes s{to{transform:rotate(360deg)}}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+footer .footer-logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--sky);background:var(--sky);margin:0 auto 8px}
+footer .footer-brand{font-weight:800;font-size:15px;line-height:1.15}
+footer .footer-brand small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+footer .footer-credit{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:6px}
 @media (prefers-reduced-motion:reduce){.sw .tr,.sw .tr:after{transition:none}.spin{animation-duration:3s}.bar i{transition:none}}
+.dropdown{position:relative;display:inline-block}.dropdown-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);min-width:190px;background:#fff;border:1.5px solid #cfdeec;border-radius:14px;padding:6px;box-shadow:0 18px 40px rgba(20,33,61,.18);z-index:30}.dropdown-menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:9px;color:#14213d;font:inherit;font-weight:600;cursor:pointer}.dropdown-menu button:hover,.dropdown-menu button:focus{background:#eef5fb;color:#0b5cad}.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}.dropdown-menu [aria-label]:focus-visible,.dropdown>button:focus-visible{outline:3px solid #ff8c42;outline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="in">
-  <img class="logo" src="data:image/jpeg;base64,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" alt="Ayush Sujit Patel" width="40" height="40">
-  <div class="brand">Ayush Sujit Patel<small>AI Quiz Builder</small></div>
+  <img src="assets/logo.jpg" alt="AI Quiz Builder logo" class="logo">
+  <div class="brand">AI Quiz Builder<small>Developed by: Ayush Sujit Patel</small></div>
   <nav aria-label="Main">
     <button data-view="create">Create</button>
     <button data-view="library">My quizzes</button>
@@ -97,7 +102,11 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 30px}
   </nav>
 </div></header>
 <main id="app"></main>
-<footer>© <span id="yr"></span> Ayush Sujit Patel</footer>
+<footer>
+  <img src="assets/logo.jpg" alt="AI Quiz Builder logo" class="footer-logo">
+  <div class="footer-brand">AI Quiz Builder<small>Developed by: Ayush Sujit Patel</small></div>
+  <div class="footer-credit">© <span id="yr"></span></div>
+</footer>
 
 <script>
 (function(){
@@ -114,7 +123,8 @@ var PROVIDERS=[
 ];
 var K_CFG='asp-llm-config-v1',K_QZ='asp-quizzes-v2';
 var flash='',app=document.getElementById('app'),view='create',play=null,busy=false,notice=null;
-var cfg=read(K_CFG,{keys:{},models:{},remember:true,useSearch:true,tavilyKey:'',active:'',count:10,difficulty:'medium',topic:''});
+var serverCfg={providers:{},tavily:false};
+var cfg=read(K_CFG,{keys:{},models:{},remember:true,useSearch:true,tavilyKey:'',active:'',count:5,difficulty:'medium',topic:''});
 var quizzes=read(K_QZ,[]);
 document.getElementById('yr').textContent=new Date().getFullYear();
 
@@ -123,31 +133,255 @@ function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function saveCfg(){var c=JSON.parse(JSON.stringify(cfg));if(!cfg.remember){c.keys={};c.tavilyKey=''}write(K_CFG,c)}
 function saveQz(){write(K_QZ,quizzes)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function slug(s){return String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50)}
 function pname(id){var p=PROVIDERS.filter(function(x){return x.id===id})[0];return p?p.name:id}
 function pmodel(id){return cfg.models[id]||PROVIDERS.filter(function(x){return x.id===id})[0].model}
-function ready(){return PROVIDERS.filter(function(p){return (cfg.keys[p.id]||'').trim().length>=8})}
+function hasKey(id){return (cfg.keys[id]||'').trim().length>=8||Boolean(serverCfg.providers&&serverCfg.providers[id])}
+function hasTavily(){return (cfg.tavilyKey||'').trim().length>=8||Boolean(serverCfg.tavily)}
+function ready(){return PROVIDERS.filter(function(p){return hasKey(p.id)})}
+function loadServerCfg(){
+ if(typeof fetch!=='function')return;
+ fetch('/api/config').then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||typeof d!=='object')return;
+  serverCfg={providers:d.providers&&typeof d.providers==='object'?d.providers:{},tavily:Boolean(d.tavily)};
+  if(view==='create'||view==='keys')render();
+ }).catch(function(){});
+}
+var VOID='area,base,br,col,embed,hr,img,input,link,meta,param,source,track,wbr'.split(','),BOOL='disabled,selected,checked,readonly,required,multiple,autofocus,autoplay,controls,loop,muted,hidden,open,reversed,itemscope,async,defer,inert,nomodule'.split(',');
+function setAttr(node,k,v){if(v===''&&BOOL.indexOf(k)!==-1){try{node[k]=true}catch(e){}node.setAttribute(k,'')}else node.setAttribute(k,v)}
+function setHTML(el, html) {
+	// Build DOM from a trusted structural HTML fragment using createElement + textContent.
+	// All user-supplied data is already escaped via esc() before reaching here, so no script
+	// execution is possible; using textContent for text nodes keeps innerHTML safe.
+	el.textContent = '';
+	var frag = document.createDocumentFragment(), stack = [frag];
+	var re = /<\/([a-zA-Z][a-zA-Z0-9]*)\s*>|<([a-zA-Z][a-zA-Z0-9]*)(\s[^>]*?)?\/?>|([^<]+)/g, m;
+	while ((m = re.exec(html)) !== null) {
+		if (m[4]) { stack[stack.length-1].appendChild(document.createTextNode(m[4])); continue; }
+		if (m[1]) { if (stack.length > 1) stack.pop(); continue; }
+		var node = document.createElement(m[2].toLowerCase()), attrs = m[3] || '';
+		attrs.replace(/([\w:-]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g, function(_, k, v1, v2, v3){ setAttr(node, k, v1 !== undefined ? v1 : (v2 !== undefined ? v2 : (v3 !== undefined ? v3 : ''))); return ''; });
+		stack[stack.length-1].appendChild(node);
+		if (VOID.indexOf(m[2].toLowerCase()) === -1 && !/\/\s*>$/.test(m[0])) stack.push(node);
+	}
+	el.appendChild(frag);
+}
 
-function nav(){Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){b.toggleAttribute('aria-current',b.dataset.view===view);if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+/* ---------- Download ---------- */
+function downloadBlob(name, content, type){
+  var url;
+  try{ url=URL.createObjectURL(new Blob([content],{type:type})); var a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){URL.revokeObjectURL(url)},1000); }catch(e){}
+}
+
+/* ---------- Export helpers (safe, no dangerouslySetInnerHTML) ---------- */
+function _expEscXml(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;')}
+function _expQ(q){
+  var text=(q&&(q.q||q.question||q.text))||'';
+  var opts=(q&&(q.o||q.options||q.choices))||[];
+  if(!Array.isArray(opts))opts=[];
+  var ans=q?((typeof q.a!=='undefined')?q.a:q.answer):undefined;
+  var ai=-1;
+  if(typeof ans==='number')ai=ans;
+  else if(typeof ans==='string'&&/^\d+$/.test(ans))ai=+ans;
+  else if(typeof ans==='string'&&ans.length===1&&/[A-Da-d]/.test(ans))ai=ans.toUpperCase().charCodeAt(0)-65;
+  else if(typeof ans==='string'){for(var i=0;i<opts.length;i++)if(String(opts[i])===ans){ai=i;break}}
+  return {text:String(text),opts:opts.map(function(o){return String(o)}),ai:ai,expl:String((q&&(q.explanation||q.explain))||'')};
+}
+function _expWrap(s,width){
+  s=String(s==null?'':s);var out=[],cur='';
+  s.split(/\s+/).forEach(function(w){
+    while(w.length>width){if(cur){out.push(cur);cur=''}out.push(w.slice(0,width));w=w.slice(width)}
+    if(!cur)cur=w;else if(cur.length+1+w.length<=width)cur+=' '+w;else{out.push(cur);cur=w}
+  });
+  if(cur)out.push(cur);return out.length?out:out;
+}
+function _expZip(files){
+  var crcTable=_expZip._t;
+  if(!crcTable){crcTable=_expZip._t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);crcTable[n]=c>>>0}}
+  function crc32(bytes){var c=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+  var TE=(typeof TextEncoder!=='undefined')?new TextEncoder():null;
+  function enc(s){return TE?TE.encode(s):Uint8Array.from(String(s),function(ch){return ch.charCodeAt(0)&255})}
+  var parts=[],central=[],offset=0;
+  files.forEach(function(f){
+    var nameBytes=enc(f.name),data=(typeof f.data==='string')?enc(f.data):f.data;
+    var crc=crc32(data),localOff=offset;
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0,true);lh.setUint16(8,0,true);
+    lh.setUint16(10,0,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);
+    lh.setUint32(18,data.length,true);lh.setUint32(22,data.length,true);lh.setUint16(26,nameBytes.length,true);lh.setUint16(28,0,true);
+    parts.push(new Uint8Array(lh.buffer),nameBytes,data);offset+=30+nameBytes.length+data.length;
+    var ch=new DataView(new ArrayBuffer(46));
+    ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0,true);ch.setUint16(10,0,true);
+    ch.setUint16(12,0,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);
+    ch.setUint32(20,data.length,true);ch.setUint32(24,data.length,true);ch.setUint16(28,nameBytes.length,true);
+    ch.setUint16(30,0,true);ch.setUint16(32,0,true);ch.setUint16(34,0,true);ch.setUint16(36,0,true);ch.setUint32(38,0,true);ch.setUint32(42,localOff,true);
+    central.push(new Uint8Array(ch.buffer),nameBytes);
+  });
+  var centralSize=0;central.forEach(function(p){centralSize+=p.length});
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);end.setUint16(20,0,true);
+  return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]));
+}
+function _expDocx(z,title,qs){
+  function para(text,style,pageBreakAfter){
+    var pPr=style?('<w:pPr><w:pStyle w:val="'+style+'"/></w:pPr>'):'';
+    var br=pageBreakAfter?'<w:r><w:br w:type="page"/></w:r>':'';
+    return '<w:p>'+pPr+'<w:r><w:t xml:space="preserve">'+_expEscXml(text)+'</w:t></w:r>'+br+'</w:p>';
+  }
+  var body=para(title,'Title',false)+para(qs.length+' question'+(qs.length===1?'':'s'),'Subtitle',false);
+  qs.forEach(function(q,i){
+    body+=para('Question '+(i+1),'Heading1',false);
+    body+=para(q.text,null,false);
+    q.opts.forEach(function(o,j){body+=para(String.fromCharCode(65+j)+'. '+o,null,false)});
+    if(q.ai>=0&&q.opts[q.ai]!=null)body+=para('Correct answer: '+String.fromCharCode(65+q.ai)+'. '+q.opts[q.ai],null,false);
+    if(q.expl)body+=para('Explanation: '+q.expl,null,false);
+    if(i<qs.length-1)body+=para('',null,true);
+  });
+  var doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+body+'<w:sectPr><w:pgSz w:w="12240" w:h="15840"/></w:sectPr></w:body></w:document>';
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  return _expZip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'word/document.xml',data:doc}]);
+}
+function _expPptxSlide(lines,titleText){
+  function shape(id,name,y,paras,size,bold){
+    var parasXml=paras.map(function(t){
+      return '<a:p><a:r><a:rPr lang="en-GB" sz="'+size+'"'+(bold?' b="1"':'')+'/><a:t>'+_expEscXml(t)+'</a:t></a:r></a:p>';
+    }).join('');
+    return '<p:nvSpPr><p:cNvPr id="'+id+'" name="'+name+'"/><p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x="457200" y="'+y+'"/><a:ext cx="8229600" cy="'+(paras.length*360000+300000)+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/>'+parasXml+'</p:txBody>';
+  }
+  var bodyParas=[];
+  lines.forEach(function(l){_expWrap(l,72).forEach(function(x){bodyParas.push(x)})});
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr><p:sp>'+shape(2,'Title',274320,_expWrap(titleText||'',60),2800,true)+'</p:sp><p:sp>'+shape(3,'Text',1280160,bodyParas.length?bodyParas:[''],1800,false)+'</p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>';
+}
+function _expPptx(z,title,qs){
+  var slides=[{title:title,lines:[qs.length+' question'+(qs.length===1?'':'s'),'',title]}];
+  qs.forEach(function(q,i){
+    var lines=[q.text,''];
+    q.opts.forEach(function(o,j){lines.push(String.fromCharCode(65+j)+'. '+o)});
+    if(q.ai>=0&&q.opts[q.ai]!=null)lines.push('','Correct answer: '+String.fromCharCode(65+q.ai)+'. '+q.opts[q.ai]);
+    if(q.expl){lines.push('','Explanation: '+q.expl)}
+    slides.push({title:'Question '+(i+1),lines:lines});
+  });
+  var files=[],ctOverrides='',presSlides='',presRels='';
+  slides.forEach(function(s,idx){
+    var n=idx+1;
+    ctOverrides+='<Override PartName="/ppt/slides/slide'+n+'.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>';
+    presSlides+='<p:sldId id="'+(256+idx)+'" r:id="rId'+n+'"/>';
+    presRels+='<Relationship Id="rId'+n+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide'+n+'.xml"/>';
+    files.push({name:'ppt/slides/slide'+n+'.xml',data:_expPptxSlide(s.lines,s.title)});
+  });
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>'+ctOverrides+'</Types>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>';
+  var pres='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldMasterIdLst/><p:sldIdLst>'+presSlides+'</p:sldIdLst><p:sldSz cx="9144000" cy="6858000" type="screen4x3"/></p:presentation>';
+  var presRelsXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+presRels+'</Relationships>';
+  return _expZip([{name:'[Content_Types].xml',data:ct},{name:'_rels/.rels',data:rels},{name:'ppt/presentation.xml',data:pres},{name:'ppt/_rels/presentation.xml.rels',data:presRelsXml}].concat(files));
+}
+function _expPdfEsc(s){
+  return String(s==null?'':s).replace(/\s+/g,' ').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)').replace(/[^\x20-\x7E]/g,'?');
+}
+function _expPdf(z,title,qs){
+  var lines=[title,qs.length+' question'+(qs.length===1?'':'s'),''];
+  qs.forEach(function(q,i){
+    _expWrap('Q'+(i+1)+'. '+q.text,88).forEach(function(l){lines.push(l)});
+    q.opts.forEach(function(o,j){_expWrap('  '+String.fromCharCode(65+j)+'. '+o,86).forEach(function(l){lines.push(l)})});
+    if(q.ai>=0&&q.opts[q.ai]!=null)_expWrap('Correct answer: '+String.fromCharCode(65+q.ai)+'. '+q.opts[q.ai],88).forEach(function(l){lines.push(l)});
+    if(q.expl)_expWrap('Explanation: '+q.expl,88).forEach(function(l){lines.push(l)});
+    lines.push('');
+  });
+  var perPage=46,pages=[];
+  for(var i=0;i<lines.length;i+=perPage)pages.push(lines.slice(i,i+perPage));
+  if(!pages.length)pages=[['']];
+  var objects=[];
+  objects[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  var kids=pages.map(function(_,idx){return ((4+idx*2)+' 0 R')}).join(' ');
+  objects[2]='<< /Type /Pages /Kids ['+kids+'] /Count '+pages.length+' >>';
+  objects[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>';
+  pages.forEach(function(pageLines,idx){
+    var pageNum=4+idx*2,contentNum=pageNum+1;
+    objects[pageNum]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents '+contentNum+' 0 R >>';
+    var content='BT /F1 11 Tf 50 742 Td 14 TL ';
+    pageLines.forEach(function(l){content+='('+_expPdfEsc(l)+') Tj T* '});
+    content+='ET';
+    objects[contentNum]='<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream';
+  });
+  var out='%PDF-1.4\n',offsets=[0];
+  objects.forEach(function(obj,num){
+    if(!obj)return;offsets[num]=out.length;
+    out+=num+' 0 obj\n'+obj+'\nendobj\n';
+  });
+  var xrefPos=out.length,max=objects.length;
+  out+='xref\n0 '+max+'\n0000000000 65535 f \n';
+  for(var n=1;n<max;n++)out+=String(offsets[n]||0).padStart(10,'0')+' 00000 n \n';
+  out+='trailer\n<< /Size '+max+' /Root 1 0 R >>\nstartxref\n'+xrefPos+'\n%%EOF\n';
+  return out;
+}
+function _expHtml(z,title,qs){
+  var payload={title:title,questions:qs.map(function(q){return {q:q.text,o:q.opts,a:q.ai,explanation:q.expl}})};
+  var json=JSON.stringify(payload)
+    .replace(/</g,"\u003c")
+    .replace(/>/g,"\u003e")
+    .replace(/&/g,"\u0026")
+    .replace(/\r?\n/g,"\u2028")
+    .replace(/\u2029/g,"");
+  var style='body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 16px;color:#14213d;background:#eef5fb}button{border-radius:10px;padding:10px 16px;font:inherit;border:1.5px solid #cfdeec;background:#fff;cursor:pointer}.ans[ok]{border-color:#1f8f5f;background:#1f8f5f;color:#fff}.ans[bad]{border-color:#c2410c;background:#c2410c;color:#fff}.card{border:1px solid #cfdeec;border-radius:16px;padding:16px;margin:12px 0}label{display:block;margin:8px 0}';
+  var script='var z='+json+';var out=document.getElementById("out");var p0=document.createElement("p");p0.textContent=z.questions.length+" questions";out.appendChild(p0);'
+    +'z.questions.forEach(function(q,i){var card=document.createElement("div");card.className="card";var h=document.createElement("div");var b=document.createElement("b");b.textContent="Q"+(i+1)+". "+q.q;h.appendChild(b);card.appendChild(h);'
+    +'q.o.forEach(function(o,j){var lab=document.createElement("label");var inp=document.createElement("input");inp.type="radio";inp.name="q"+i;inp.value=j;lab.appendChild(inp);lab.appendChild(document.createTextNode(o));card.appendChild(lab)});'
+    +'var btn=document.createElement("button");btn.textContent="Answer";btn.setAttribute("data-i",i);btn.addEventListener("click",function(){if(btn.value!==""&&+btn.value===q.a){btn.setAttribute("ok","");btn.textContent="Correct"}else{btn.setAttribute("bad","");btn.textContent="Incorrect"}});card.appendChild(btn);'
+    +'document.querySelectorAll("input[name=q"+i+"]").forEach(function(r){r.addEventListener("change",function(){btn.value=r.value})});'
+    +'if(q.explanation){var ex=document.createElement("div");ex.textContent=q.explanation;card.appendChild(ex)}out.appendChild(card)});';
+  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>'+_expEscXml(title)+'</title><style>'+style+'</style></head><body><h1>'+_expEscXml(title)+'</h1><p>Downloaded quiz export</p><div id="out"></div><script>'+script+'<\/script></body></html>';
+}
+
+function downloadQuiz(z,format){
+  if(!z||!Array.isArray(z.questions))return;
+  if(!z.questions.length){notice={t:'err',m:'Nothing to export yet. Generate a quiz first.'};try{render()}catch(e){}return}
+  var fmt=String(format||'html').toLowerCase();
+  if(['docx','pptx','pdf','html','json'].indexOf(fmt)<0)fmt='html';
+  var base=(z.title||z.id||'').trim();base=slug(base)||'quiz';
+  var title=String(z.title||base);
+  var qs=z.questions.map(_expQ);
+  var name=base+'-'+Date.now().toString(36)+'.'+fmt;
+  if(fmt==='json'){
+    var data={id:z.id,title:title,topic:z.topic,provider:z.provider,created:z.created,questions:z.questions,answers:{},score:play && play.z===z ? play.score : undefined,correct:play && play.z===z ? play.log && play.score : undefined,counts:{},sources:z.sources||[]};
+    if(play && play.z===z && Array.isArray(play.log)){
+      for(var i=0;i<play.log.length;i++)data.answers[i]=play.log[i];
+      for(var j=0;j<play.log.length;j++){var v=play.log[j];if(v!=null){data.counts[j]=data.counts[j]||{ok:0,bad:0};data.counts[j][v===z.questions[j].a?'ok':'bad']++}}
+    }
+    downloadBlob(name,JSON.stringify(data,null,2),'application/json');
+  }else if(fmt==='docx'){
+    downloadBlob(name,_expDocx(z,title,qs),'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }else if(fmt==='pptx'){
+    downloadBlob(name,_expPptx(z,title,qs),'application/vnd.openxmlformats-officedocument.presentationml.presentation');
+  }else if(fmt==='pdf'){
+    downloadBlob(name,_expPdf(z,title,qs),'application/pdf');
+  }else{
+    downloadBlob(name,_expHtml(z,title,qs),'text/html');
+  }
+}
+function nav(){Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function go(v){flash='';view=v;play=null;notice=null;render()}
 function render(){nav();if(play)return renderPlay();if(view==='keys')return renderKeys();if(view==='library')return renderLib();renderCreate()}
 
 /* ---------- Create ---------- */
 function renderCreate(){
- var rp=ready();
- if(!rp.some(function(p){return p.id===cfg.active}))cfg.active=rp.length?rp[0].id:'';
+ var rp=ready(),tOk=hasTavily();
+ var provList=rp.length?rp:PROVIDERS;
+ if(!provList.some(function(p){return p.id===cfg.active}))cfg.active=provList.length?provList[0].id:'';
  var h='<h1>Create a quiz on any topic</h1><p class="sub">Choose a provider, type a topic, pick how many questions you want, and the model writes the quiz for you.</p>';
- if(!rp.length){
-  h+='<div class="card"><h2>Add an API key first</h2><p class="meta">You need a key from at least one provider. Keys stay in your browser.</p><button class="pri" data-a="gokeys">Add API key</button></div>';
-  app.innerHTML=h;return}
- h+='<div class="card"><div class="grid"><div><label class="lbl" for="prov">Provider</label><select id="prov">'+rp.map(function(p){return '<option value="'+p.id+'"'+(p.id===cfg.active?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select><div class="hint">Model: <b>'+esc(pmodel(cfg.active))+'</b> (change under API keys)</div></div>';
+ if(!rp.length&&!tOk){
+   h+='<div class="card"><h2>Add an API key first</h2><p class="meta">You need a key from at least one provider. Keys stay in your browser.</p><button class="pri" data-a="gokeys">Add API key</button></div>';
+   setHTML(app,h);return}
+ h+='<div class="card"><div class="grid"><div><label class="lbl" for="prov">Provider</label><select id="prov">'+provList.map(function(p){return '<option value="'+p.id+'"'+(p.id===cfg.active?' selected':'')+'>'+esc(p.name)+'</option>'}).join('')+'</select><div class="hint">Model: <b>'+esc(pmodel(cfg.active))+'</b> (change under API keys)</div></div>';
  h+='<div><label class="lbl">Difficulty</label><div class="seg" role="group" aria-label="Difficulty">'+['easy','medium','hard'].map(function(d){return '<button type="button" data-a="diff" data-d="'+d+'" aria-pressed="'+(cfg.difficulty===d)+'">'+d[0].toUpperCase()+d.slice(1)+'</button>'}).join('')+'</div></div></div>';
  h+='<div style="height:18px"></div><label class="lbl" for="topic">Topic</label><input type="text" id="topic" maxlength="200" value="'+esc(cfg.topic)+'" placeholder="e.g. The French Revolution, photosynthesis, Python basics">';
- var tOk=(cfg.tavilyKey||'').trim().length>=8;
- h+='<div style="height:18px"></div><label class="sw"><input type="checkbox" role="switch" id="srch"'+(cfg.useSearch?' checked':'')+'><span class="tr"></span><span><b>Search the web with Tavily</b><br><span class="hint">'+(cfg.useSearch?(tOk?'The quiz will use current web results about your topic.':'Switch is on, but there is no Tavily key yet. Add one under API keys, or the quiz is written without web search.'):'Off: the quiz comes from the model’s own knowledge only.')+'</span></span></label>';
- h+='<div style="height:18px"></div><label class="lbl" for="cnt">Number of questions</label><div class="range"><input type="range" id="cnt" min="5" max="20" value="'+cfg.count+'"><span class="num" id="cntv">'+cfg.count+'</span></div><div class="hint">Between 5 and 20. Longer quizzes take longer to generate.</div>';
+ h+='<div style="height:18px"></div><label class="sw"><input type="checkbox" role="switch" id="srch"'+(cfg.useSearch?' checked':'')+'><span class="tr"></span><span><b>Search the web with Tavily</b><br><span class="hint">'+(cfg.useSearch?(tOk?'The quiz will use current web results about your topic.':'Switch is on, but there is no Tavily key yet. Add one under API keys, or the quiz is written without web search.'):'Off: the quiz comes from the model\'s own knowledge only.')+'</span></span></label>';
+ var count=Math.min(20,Math.max(5,parseInt(cfg.count,10)||5));cfg.count=count;
+ h+='<div style="height:18px"></div><label class="lbl" for="cnt">Number of questions</label><div class="range"><input type="range" id="cnt" min="5" max="20" value="'+count+'"><span class="num" id="cntv">'+count+'</span></div><div class="hint">Between 5 and 20. Longer quizzes take longer to generate.</div>';
  h+='<div class="row" style="margin-top:22px"><button class="pri" id="gen" data-a="gen"'+(busy?' disabled':'')+'>'+(busy?'<span class="spin"></span>Generating…':'Generate quiz')+'</button></div>';
  if(notice)h+='<div class="msg '+notice.t+'" role="alert">'+esc(notice.m)+'</div>';
- h+='</div>';app.innerHTML=h}
+ h+='</div>';setHTML(app,h)}
 
 async function generate(){
  var topic=(document.getElementById('topic').value||'').trim();cfg.topic=topic;saveCfg();
@@ -156,9 +390,9 @@ async function generate(){
  try{
   var r=await fetch('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({provider:cfg.active,apiKey:cfg.keys[cfg.active],model:pmodel(cfg.active),topic:topic,count:cfg.count,difficulty:cfg.difficulty,useSearch:cfg.useSearch,tavilyKey:cfg.tavilyKey})});
   var d=await r.json().catch(function(){return{}});
-  if(!r.ok)throw new Error(d.error||(r.status===404?'The /api/generate function was not found (404). It is only available when the project is deployed on Vercel (or run with “npx vercel dev”) with the api folder at the project root.':'Request failed ('+r.status+').'));
+  if(!r.ok)throw new Error(d.error||(r.status===404?'The /api/generate function was not found (404). It is only available when the project is deployed on Vercel (or run with "npx vercel dev") with the api folder at the project root.':'Request failed ('+r.status+').'));
   var z={id:'z'+Date.now().toString(36),title:d.title,topic:topic,provider:cfg.active,created:Date.now(),questions:d.questions,sources:d.sources||[]};
-  var ss=d.searchStatus||'off';if(ss==='nokey')flash='Web search was skipped because no Tavily key is set.';else if(ss==='empty')flash='Tavily found no results, so the quiz uses the model’s knowledge only.';else if(ss.indexOf('error:')===0)flash='Web search failed ('+ss.slice(6)+'). The quiz uses the model’s knowledge only.';
+  var ss=d.searchStatus||'off';if(ss==='nokey')flash='Web search was skipped because no Tavily key is set.';else if(ss==='empty')flash='Tavily found no results, so the quiz uses the model\'s knowledge only.';else if(ss.indexOf('error:')===0)flash='Web search failed ('+ss.slice(6)+'). The quiz uses the model\'s knowledge only.';
   quizzes.unshift(z);saveQz();busy=false;start(z);
  }catch(e){busy=false;notice={t:'err',m:e.message};renderCreate()}
 }
@@ -167,34 +401,38 @@ async function generate(){
 function renderKeys(){
  var h='<h1>API keys</h1><p class="sub">Add a key for each provider you use. Pick the model if you want something other than the default.</p><div class="card">';
  PROVIDERS.forEach(function(p){
-  var has=(cfg.keys[p.id]||'').trim().length>=8;
-  h+='<div class="prov"><b><span class="dot'+(has?' on':'')+'"></span>'+esc(p.name)+'</b><input type="password" autocomplete="off" spellcheck="false" data-k="'+p.id+'" value="'+esc(cfg.keys[p.id]||'')+'" placeholder="API key" aria-label="'+esc(p.name)+' API key"><input type="text" data-m="'+p.id+'" value="'+esc(cfg.models[p.id]||'')+'" placeholder="'+esc(p.model)+'" aria-label="'+esc(p.name)+' model"><button class="danger" data-a="clr" data-id="'+p.id+'">Clear</button></div>'});
- h+='</div><div class="card"><h2>Tavily web search</h2><p class="meta" style="margin:0 0 12px">Optional. Lets the quiz use current web results. Get a key at tavily.com.</p><div class="row"><input type="password" autocomplete="off" spellcheck="false" id="tav" style="flex:1;min-width:200px" value="'+esc(cfg.tavilyKey||'')+'" placeholder="Tavily API key (tvly-…)" aria-label="Tavily API key"><button class="danger" data-a="clrtav">Clear</button></div></div><div class="card"><label class="row" style="cursor:pointer"><input type="checkbox" id="rem"'+(cfg.remember?' checked':'')+' style="width:18px;height:18px;accent-color:var(--accent)"><span><b>Remember keys on this device</b><br><span class="meta">Keys are saved in this browser only. Turn this off on shared computers.</span></span></label><p class="hint">When you generate a quiz, your key is sent to this site’s server function, which forwards it to the provider for that one request. It is never logged or stored on the server.</p></div>';
- app.innerHTML=h}
+   var localHas=(cfg.keys[p.id]||'').trim().length>=8;
+   var srvHas=Boolean(serverCfg.providers&&serverCfg.providers[p.id]);
+   var has=localHas||srvHas;
+   var ph=srvHas&&!localHas?'Configured via server (.env)':'API key';
+   h+='<div class="prov"><b><span class="dot'+(has?' on':'')+'"></span>'+esc(p.name)+'</b><input type="password" autocomplete="off" spellcheck="false" data-k="'+p.id+'" value="'+esc(cfg.keys[p.id]||'')+'" placeholder="'+ph+'" aria-label="'+esc(p.name)+' API key"><input type="text" data-m="'+p.id+'" value="'+esc(cfg.models[p.id]||'')+'" placeholder="'+esc(p.model)+'" aria-label="'+esc(p.name)+' model"><button class="danger" data-a="clr" data-id="'+p.id+'">Clear</button></div>'});
+ var localTav=(cfg.tavilyKey||'').trim().length>=8,srvTav=Boolean(serverCfg.tavily),tavPh=srvTav&&!localTav?'Configured via server (.env)':'Tavily API key (tvly-…)';
+ h+='</div><div class="card"><h2><span class="dot'+(localTav||srvTav?' on':'')+'"></span>Tavily web search</h2><p class="meta" style="margin:0 0 12px">Optional. Lets the quiz use current web results. Get a key at tavily.com.</p><div class="row"><input type="password" autocomplete="off" spellcheck="false" id="tav" style="flex:1;min-width:200px" value="'+esc(cfg.tavilyKey||'')+'" placeholder="'+tavPh+'" aria-label="Tavily API key"><button class="danger" data-a="clrtav">Clear</button></div></div><div class="card"><label class="row" style="cursor:pointer"><input type="checkbox" id="rem"'+(cfg.remember?' checked':'')+' style="width:18px;height:18px;accent-color:var(--accent)"><span><b>Remember keys on this device</b><br><span class="meta">Keys are saved in this browser only. Turn this off on shared computers.</span></span></label><p class="hint">When you generate a quiz, your key is sent to this site\'s server function, which forwards it to the provider for that one request. It is never logged or stored on the server.</p></div>';
+ setHTML(app,h)}
 
 /* ---------- Library ---------- */
 function renderLib(){
  var h='<h1>My quizzes</h1><p class="sub">Quizzes you generated are saved in this browser.</p>';
  if(!quizzes.length)h+='<div class="empty"><p>No quizzes yet.</p><button class="pri" data-a="gocreate">Create your first quiz</button></div>';
- quizzes.forEach(function(z){h+='<div class="card qcard"><div><h3>'+esc(z.title)+'</h3><div class="meta">'+z.questions.length+' questions · '+esc(pname(z.provider))+' · '+new Date(z.created).toLocaleDateString()+'</div></div><div class="row"><button class="pri" data-a="play" data-id="'+z.id+'">Start</button><button class="danger" data-a="del" data-id="'+z.id+'">Delete</button></div></div>'});
- app.innerHTML=h}
+ quizzes.forEach(function(z){var qlen=Array.isArray(z.questions)?z.questions.length:0;h+='<div class="card qcard"><div><h3>'+esc(z.title)+'</h3><div class="meta">'+qlen+' questions · '+esc(pname(z.provider))+' · '+new Date(z.created).toLocaleDateString()+'</div></div><div class="row"><button class="pri" data-a="play" data-id="'+esc(z.id)+'">Start</button><span class="dropdown"><button class="pri" data-a="dl" data-id="'+esc(z.id)+'" data-fmt="html" aria-haspopup="true" aria-label="Export '+esc(z.title)+' as HTML">Export ▾</button><span class="dropdown-menu" role="menu" aria-label="Export formats"><button role="menuitem" data-a="dl" data-fmt="docx" data-id="'+esc(z.id)+'" aria-label="Export '+esc(z.title)+' as DOCX ('+esc(z.title)+')" title="Download as DOCX">DOCX</button><button role="menuitem" data-a="dl" data-fmt="pptx" data-id="'+esc(z.id)+'" aria-label="Export '+esc(z.title)+' as PPTX">PPTX</button><button role="menuitem" data-a="dl" data-fmt="pdf" data-id="'+esc(z.id)+'" aria-label="Export '+esc(z.title)+' as PDF">PDF</button><button role="menuitem" data-a="dl" data-fmt="html" data-id="'+esc(z.id)+'" aria-label="Export '+esc(z.title)+' as HTML">HTML</button></span></span><button data-a="dl" data-fmt="json" data-id="'+esc(z.id)+'" aria-label="Download '+esc(z.title)+' as JSON">JSON</button><button class="danger" data-a="del" data-id="'+esc(z.id)+'">Delete</button></div></div>'});
+ setHTML(app,h)}
 
 /* ---------- Play ---------- */
 function start(z){play={z:z,i:0,score:0,picked:null,log:[]};render()}
 function renderPlay(){
  var z=play.z,n=z.questions.length;
  if(play.i>=n){
-  var pct=Math.round(play.score/n*100),m=pct===100?'Perfect score.':pct>=60?'Nice work.':'Keep practising and try again.';
-  var h='<div class="card" style="text-align:center;padding:40px 20px"><div class="meta">'+esc(z.title)+'</div><div class="score">'+play.score+'/'+n+'</div><h2>'+pct+'% – '+m+'</h2><div class="row" style="justify-content:center;margin-top:16px"><button class="pri" data-a="again">Play again</button><button data-a="golib">My quizzes</button><button data-a="gocreate">New quiz</button></div></div><div class="card"><h2>Review</h2>';
-  z.questions.forEach(function(q,i){var l=play.log[i],ok=l===q.a;h+='<div class="rev"><b>'+(i+1)+'. '+esc(q.q)+'</b><div class="'+(ok?'y':'n')+'">'+(ok?'Correct: ':'Your answer: '+esc(q.o[l])+' · Correct: ')+(ok?esc(q.o[q.a]):esc(q.o[q.a]))+'</div>'+(q.explanation?'<div class="meta">'+esc(q.explanation)+'</div>':'')+'</div>'});
-  h+='</div>';
-  if(z.sources&&z.sources.length){h+='<div class="card src"><h2>Sources</h2>'+z.sources.map(function(x){var ok=/^https?:\/\//i.test(x.url);return '<div class="meta">'+(ok?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+'</div>'}).join('')+'</div>'}
-  app.innerHTML=h;return}
+   var pct=n?Math.round(play.score/n*100):0;m=pct===100?'Perfect score.':pct>=60?'Nice work.':'Keep practising and try again.';
+   var h='<div class="card" style="text-align:center;padding:40px 20px"><div class="meta">'+esc(z.title)+'</div><div class="score">'+play.score+'/'+n+'</div><h2>'+pct+'% – '+m+'</h2><div class="row" style="justify-content:center;margin-top:16px"><button class="pri" data-a="again">Play again</button><button data-a="golib">My quizzes</button><button data-a="gocreate">New quiz</button></div><div class="row" style="justify-content:center;margin-top:12px;flex-wrap:wrap"><button class="pri" data-a="dl" data-fmt="html" aria-label="Download quiz as HTML">Download HTML</button><button data-a="dl" data-fmt="json" aria-label="Download quiz as JSON">Download JSON</button><button data-a="dl" data-fmt="docx" aria-label="Download quiz as DOCX">Download DOCX</button><button data-a="dl" data-fmt="pptx" aria-label="Download quiz as PPTX">Download PPTX</button><button data-a="dl" data-fmt="pdf" aria-label="Download quiz as PDF">Download PDF</button></div></div><div class="card"><h2>Review</h2>';
+   z.questions.forEach(function(q,i){var l=play.log[i],ok=l===q.a;h+='<div class="rev"><b>'+(i+1)+'. '+esc(q.q)+'</b><div class="'+(ok?'y':'n')+'">'+(ok?'Correct: ':'Your answer: '+esc(q.o[l])+' · Correct: ')+(ok?esc(q.o[q.a]):esc(q.o[q.a]))+'</div>'+(q.explanation?'<div class="meta">'+esc(q.explanation)+'</div>':'')+'</div>'});
+   h+='</div>';
+   if(z.sources&&z.sources.length){h+='<div class="card src"><h2>Sources</h2>'+z.sources.map(function(x){var ok=/^https?:\/\//i.test(x.url);return '<div class="meta">'+(ok?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>':esc(x.title))+'</div>'}).join('')+'</div>'}
+   setHTML(app,h);return}
  var q=z.questions[play.i];
  var h=(play.i===0&&play.picked===null&&flash?'<div class="msg info" style="margin:0 0 16px">'+esc(flash)+'</div>':'')+'<div class="meta">'+esc(z.title)+' · Question '+(play.i+1)+' of '+n+'</div><div class="bar"><i style="width:'+(play.i/n*100)+'%"></i></div><p class="q">'+esc(q.q)+'</p>';
  q.o.forEach(function(o,j){var c='',d='';if(play.picked!==null){d=' disabled';if(j===q.a)c=' ok';else if(j===play.picked)c=' bad'}h+='<button class="ans'+c+'" data-a="pick" data-j="'+j+'"'+d+'>'+esc(o)+'</button>'});
  if(play.picked!==null){h+='<div class="expl" aria-live="polite"><b>'+(play.picked===q.a?'Correct.':'Not quite.')+'</b> '+esc(q.explanation||'')+'</div><button class="dark" data-a="next">'+(play.i+1>=n?'See results':'Next question')+'</button>'}
- app.innerHTML=h}
+ setHTML(app,h)}
 
 /* ---------- Events ---------- */
 document.querySelector('nav').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(b.dataset.view)});
@@ -203,7 +441,7 @@ app.addEventListener('input',function(e){
  if(t.id==='cnt'){cfg.count=+t.value;document.getElementById('cntv').textContent=t.value;saveCfg()}
  else if(t.id==='topic'){cfg.topic=t.value}
  else if(t.id==='tav'){cfg.tavilyKey=t.value.trim();saveCfg()}
- else if(t.dataset.k){cfg.keys[t.dataset.k]=t.value.trim();saveCfg();var dot=t.closest('.prov').querySelector('.dot');dot.classList.toggle('on',t.value.trim().length>=8)}
+ else if(t.dataset.k){cfg.keys[t.dataset.k]=t.value.trim();saveCfg();var dot=t.closest('.prov').querySelector('.dot');dot.classList.toggle('on',hasKey(t.dataset.k))}
  else if(t.dataset.m){cfg.models[t.dataset.m]=t.value.trim();saveCfg()}});
 app.addEventListener('change',function(e){
  var t=e.target;
@@ -221,10 +459,16 @@ app.addEventListener('click',function(e){
  else if(a==='clr'){delete cfg.keys[b.dataset.id];delete cfg.models[b.dataset.id];saveCfg();renderKeys()}
  else if(a==='play'){start(quizzes.filter(function(x){return x.id===b.dataset.id})[0])}
  else if(a==='del'){if(b.dataset.sure){quizzes=quizzes.filter(function(x){return x.id!==b.dataset.id});saveQz();renderLib()}else{b.dataset.sure=1;b.textContent='Tap again to delete'}}
+else if(a==='dl'){
+  var fmt=b.dataset.fmt||'json';
+  if(b.dataset.id){var z=quizzes.find(function(x){return x.id===b.dataset.id});if(z)downloadQuiz(z,fmt)}
+  else if(play&&play.z){downloadQuiz(play.z,fmt)}
+}
  else if(a==='pick'){var q=play.z.questions[play.i];play.picked=+b.dataset.j;play.log[play.i]=play.picked;if(play.picked===q.a)play.score++;renderPlay()}
  else if(a==='next'){play.i++;play.picked=null;renderPlay()}
  else if(a==='again')start(play.z)});
 render();
+loadServerCfg();
 })();
 </script>
 </body>

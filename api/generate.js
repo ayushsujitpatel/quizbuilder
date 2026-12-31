@@ -1,6 +1,8 @@
 // Vercel serverless function: forwards a quiz-generation request to the chosen LLM provider.
 // API keys are used only for this one request. They are never logged or stored on the server.
 
+require('dotenv').config();
+
 const OPENAI_COMPATIBLE = {
   openai: 'https://api.openai.com/v1/chat/completions',
   groq: 'https://api.groq.com/openai/v1/chat/completions',
@@ -12,6 +14,20 @@ const OPENAI_COMPATIBLE = {
 };
 
 const SYSTEM = 'You are an expert quiz writer. Reply with a single valid JSON object only: no markdown, no code fences, no commentary.';
+
+// Default API key placeholders (users should add their own keys via .env file)
+const DEFAULT_KEYS = {
+  openai: process.env.OPENAI_API_KEY || '',
+  anthropic: process.env.ANTHROPIC_API_KEY || '',
+  gemini: process.env.GEMINI_API_KEY || '',
+  groq: process.env.GROQ_API_KEY || '',
+  mistral: process.env.MISTRAL_API_KEY || '',
+  deepseek: process.env.DEEPSEEK_API_KEY || '',
+  xai: process.env.XAI_API_KEY || '',
+  openrouter: process.env.OPENROUTER_API_KEY || '',
+  together: process.env.TOGETHER_API_KEY || '',
+  tavily: process.env.TAVILY_API_KEY || '',
+};
 
 async function tavilySearch(apiKey, topic) {
   const res = await fetch('https://api.tavily.com/search', {
@@ -99,11 +115,32 @@ async function callProvider(provider, apiKey, model, prompt) {
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
-  const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
-  const { provider, apiKey, model, topic, tavilyKey } = body;
+  let body;
+  if (typeof req.body === 'string') {
+    try {
+      body = JSON.parse(req.body || '{}');
+    } catch {
+      return res.status(400).json({ error: 'Invalid JSON body.' });
+    }
+  } else {
+    body = req.body || {};
+  }
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return res.status(400).json({ error: 'Invalid request body.' });
+  }
+  const { provider, apiKey: clientApiKey, model, topic, tavilyKey: clientTavilyKey } = body;
   const useSearch = body.useSearch === true;
   const count = Number(body.count);
   const difficulty = ['easy', 'medium', 'hard'].includes(body.difficulty) ? body.difficulty : 'medium';
+
+  // Priority: textbox input > .env file > empty (triggers validation error)
+  const apiKey = (typeof clientApiKey === 'string' && clientApiKey.trim().length >= 8) 
+    ? clientApiKey.trim() 
+    : (DEFAULT_KEYS[provider] || '');
+  
+  const tavilyKey = (typeof clientTavilyKey === 'string' && clientTavilyKey.trim().length >= 8)
+    ? clientTavilyKey.trim()
+    : DEFAULT_KEYS.tavily;
 
   const known = provider === 'anthropic' || provider === 'gemini' || OPENAI_COMPATIBLE[provider];
   if (!known) return res.status(400).json({ error: 'Unknown provider.' });
